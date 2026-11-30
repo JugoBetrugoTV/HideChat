@@ -1,0 +1,53 @@
+name: Release
+
+# Push a tag that matches the version in the TOC (for example 2.6.2) and this
+# packages HideChat and uploads it to Wago.io plus a GitHub release.
+on:
+  push:
+    tags:
+      - "**"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag against TOC version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          toc=$(sed -n 's/^## Version:[[:space:]]*//p' HideChat/HideChat.toc | tr -d '\r' | head -n1)
+          if [ "$tag" != "$toc" ] && [[ "$tag" != "$toc"-* ]]; then
+            echo "Tag '$GITHUB_REF_NAME' does not match TOC version '$toc'." >&2
+            exit 1
+          fi
+
+      # The packager wants the addon at the repository root. The addon lives in
+      # HideChat/ here, so stage it into a throwaway repository.
+      - name: Stage addon
+        run: |
+          set -e
+          pkg="$RUNNER_TEMP/pkg"
+          rm -rf "$pkg"; mkdir -p "$pkg"
+          cp -a HideChat/. "$pkg/"
+          cp .pkgmeta "$pkg/.pkgmeta"
+          # Wago shows the changelog of this release only, not the whole file.
+          awk '/^## /{n++} n==1' HideChat/CHANGELOG.md > "$pkg/RELEASE_NOTES.md"
+          cd "$pkg"
+          git init -q
+          git config user.name "release"
+          git config user.email "release@users.noreply.github.com"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git add -A
+          git commit -qm "Release ${GITHUB_REF_NAME}"
+          git tag "${GITHUB_REF_NAME}"
+
+      - name: Package and upload
+        working-directory: ${{ runner.temp }}/pkg
+        env:
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+        run: curl -fsSL https://raw.githubusercontent.com/BigWigsMods/packager/v2/release.sh | bash

@@ -1,0 +1,30 @@
+<Bindings>
+    <Binding name="HIDECHAT_TOGGLE" header="HIDECHAT" runOnUp="false">
+        HideChat_Toggle()
+    </Binding>
+    <Binding name="HIDECHAT_PEEK" runOnUp="true">
+        if keystate == "down" then
+            HideChat_PeekDown()
+        else
+            HideChat_PeekUp()
+        end
+    </Binding>
+    <Binding name="HIDECHAT_SCREENSHOT" runOnUp="false">
+        HideChat_Screenshot()
+    </Binding>
+    <Binding name="HIDECHAT_MODE" runOnUp="false">
+        HideChat_CycleMode()
+    </Binding>
+    <Binding name="HIDECHAT_LOG" runOnUp="false">
+        HideChat_OpenLog()
+    </Binding>
+    <Binding name="HIDECHAT_REPLY" runOnUp="false">
+        HideChat_QuickReply()
+    </Binding>
+    <Binding name="HIDECHAT_DND" runOnUp="false">
+        HideChat_ToggleDND()
+    </Binding>
+    <Binding name="HIDECHAT_CONFIG" runOnUp="false">
+        HideChat_OpenConfig()
+    </Binding>
+</Bindings>

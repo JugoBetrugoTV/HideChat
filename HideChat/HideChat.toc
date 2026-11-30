@@ -1,0 +1,52 @@
+## Interface: 11509, 16001, 20506, 30405, 38002, 40402, 50504, 120100, 120105
+## Title: HideChat
+## Notes: Hide and show the chat window with a slash command, keybind or button.
+## Notes-deDE: Chatfenster mit Befehl, Tastenkürzel oder Knopf ein- und ausblenden.
+## Notes-esES: Oculta y muestra la ventana de chat con un comando, atajo o botón.
+## Notes-esMX: Oculta y muestra la ventana de chat con un comando, atajo o botón.
+## Notes-frFR: Masquer et afficher la fenêtre de chat avec une commande, un raccourci ou un bouton.
+## Notes-itIT: Nascondi e mostra la finestra di chat con un comando, un tasto o un pulsante.
+## Notes-ruRU: Скрытие и отображение окна чата с помощью команды, клавиши или кнопки.
+## Notes-zhCN: 使用命令、快捷键或按钮隐藏和显示聊天窗口。
+## Author: JugoBetrugoTV
+## X-License: All Rights Reserved - see LICENSE
+## X-Website: https://addons.wago.io/addons/Q6aqbj6W
+## Category: Chat & Communication
+## Category-deDE: Chat & Kommunikation
+## Title-deDE: HideChat
+## Title-esES: HideChat
+## Title-frFR: HideChat
+## Title-itIT: HideChat
+## Title-ruRU: HideChat
+## Title-zhCN: HideChat
+## X-Wago-ID: Q6aqbj6W
+## Version: 2.6.1
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+## SavedVariables: HideChatDB
+## SavedVariablesPerCharacter: HideChatCharDB
+
+Localization.lua
+Locales\Locale_v2.lua
+Core\Init.lua
+Core\Events.lua
+Core\Serializer.lua
+Core\Database.lua
+Core\Engine.lua
+Modules\Automation.lua
+Modules\Inactivity.lua
+Modules\Mouseover.lua
+Modules\EditBox.lua
+Modules\Messages.lua
+Modules\Rules.lua
+Modules\Stats.lua
+UI\Widgets.lua
+UI\Toast.lua
+UI\Buttons.lua
+UI\LogWindow.lua
+UI\Config.lua
+UI\Pages\Dashboard.lua
+UI\Pages\Options.lua
+UI\Pages\Messages.lua
+UI\Pages\Rules.lua
+UI\Pages\Data.lua
+Core\Core.lua
