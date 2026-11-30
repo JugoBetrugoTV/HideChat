@@ -56,8 +56,8 @@ every current Classic flavor.
 - Profiles per character with spec binding, five built-in presets
   (Immersive, Raider, Social, Minimal, Streamer) with undo, and import /
   export (`HC2:` strings; old `HC1:` strings still import).
-- Localized in English, Deutsch, Espanol (ES/MX), Francais, Italiano, Russian, Chinese
-(Simplified and Traditional). The language can be chosen in the settings
+- Localized in English, Deutsch, Espanol (ES/MX), Francais, Italiano, Portugues (BR), Korean,
+Russian, Chinese (Simplified and Traditional). The language can be chosen in the settings
 (Display -> Language) independent of the game client.
 
 ## Supported clients

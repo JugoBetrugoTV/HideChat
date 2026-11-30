@@ -137,8 +137,19 @@ function ns.BuildReport()
     add("Managed frames: " .. #elements)
     for i, el in ipairs(elements) do
         local nm = el.GetName and el:GetName() or "?"
-        add(string.format("  %d. %s (a=%.2f)", i, tostring(nm), el:GetAlpha()))
+        local parent = el.GetParent and el:GetParent()
+        local pn = parent and parent.GetName and parent:GetName()
+        add(string.format("  %d. %s (a=%.2f shown=%s visible=%s parent=%s)", i, tostring(nm), el:GetAlpha(),
+            tostring(el:IsShown()), tostring(el:IsVisible()), tostring(pn or "?")))
     end
+    -- What a chat replacement exposes (for bug reports about those addons).
+    local present = {}
+    for _, name in ipairs({ "ChattynatorHyperlinkHandler", "ChattynatorCopyChatDialog", "ElvUI",
+                            "GlassFrame", "LeftChatPanel", "RightChatPanel" }) do
+        if _G[name] then present[#present + 1] = name end
+    end
+    add("Chat addon frames: " .. (#present > 0 and table.concat(present, ", ") or "none")
+        .. "   Windows: " .. ns.NumChatWindows())
 
     add("Rules: " .. #HideChatDB.rules)
     for _, r in ipairs(HideChatDB.rules) do
@@ -354,11 +365,15 @@ ns.RegisterEvent("core", "PLAYER_LOGIN", function()
 
     ns.PrimeMode()
     C_Timer.After(0.5, function()
+        -- Putting the chat back the way it was at logout is not a new hide:
+        -- the statistics must not count it.
+        ns._restoringLogin = true
         if ns.GetMode() == "auto" then
             if HideChatDB.hidden then ns.HideChat(true) end
         else
             ns.ApplyMode(true)
         end
+        ns._restoringLogin = false
     end)
 
     ns.SafeCall("InitButtons", ns.InitButtons)

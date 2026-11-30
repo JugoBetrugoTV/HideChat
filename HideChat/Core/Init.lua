@@ -12,7 +12,7 @@ do
     local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     local ok, v = false, nil
     if GetMeta then ok, v = pcall(GetMeta, addonName, "Version") end
-    ns.version = (ok and type(v) == "string" and v ~= "") and v or "2.6.1"
+    ns.version = (ok and type(v) == "string" and v ~= "") and v or "2.6.2"
 end
 ns.API_VERSION = 1
 
@@ -336,6 +336,8 @@ ns.LANGUAGES = {
     { "frFR", "Francais" },
     { "esES", "Espanol" },
     { "itIT", "Italiano" },
+    { "ptBR", "Portugues (Brasil)" },
+    { "koKR", "Korean" },
     { "ruRU", "Russian" },
     { "zhCN", "Chinese (Simplified)" },
     { "zhTW", "Chinese (Traditional)" },

@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.6.2
+
+### Added
+- **Portuguese (Brazil) and Korean** translations (settings language list and
+  client language).
+- `/hc debug` now shows for every chat frame whether it is shown, visible and
+  which parent it has, and lists the chat addon frames it found. That makes
+  reports about chat replacements (Chattynator, ElvUI, Glass) much easier to
+  follow.
+
+### Fixed
+- **Renaming or deleting a profile** no longer throws another character back
+  to "Default" without a trace: a renamed profile is followed to its new name,
+  only a deleted one falls back to Default.
+- **Windows opened while the chat is hidden** (a whisper in its own tab, a new
+  window from the menu) are hidden together with the chat and come back with it,
+  instead of staying on screen or staying closed.
+- **Statistics counted a hide at every login**, because the chat is put back as
+  it was at logout. That restore is no longer counted.
+
+### Changed
+- HideChat is now distributed through Wago.io and GitHub only. The CurseForge
+  references (TOC fields, README, license) were replaced.
+
 ## 2.6.1
 
 ### Fixed

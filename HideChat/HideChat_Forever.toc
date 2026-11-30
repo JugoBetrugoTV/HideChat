@@ -13,6 +13,8 @@
 ## Notes-itIT: Nascondi e mostra la finestra di chat con un comando, un tasto o un pulsante. (Forever)
 ## Notes-ruRU: Скрытие и отображение окна чата с помощью команды, клавиши или кнопки. (Forever)
 ## Notes-zhCN: 使用命令、快捷键或按钮隐藏和显示聊天窗口。（Forever）
+## Notes-ptBR: Oculte e exiba a janela de bate-papo com um comando, atalho ou botão.
+## Notes-koKR: 명령어, 단축키 또는 버튼으로 채팅창을 숨기고 표시합니다.
 ## Author: JugoBetrugoTV
 ## X-License: All Rights Reserved - see LICENSE
 ## X-Website: https://addons.wago.io/addons/Q6aqbj6W
@@ -25,7 +27,7 @@
 ## Title-ruRU: HideChat
 ## Title-zhCN: HideChat
 ## X-Wago-ID: Q6aqbj6W
-## Version: 2.6.1
+## Version: 2.6.2
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## AddonCompartmentFunc: HideChat_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: HideChat_OnAddonCompartmentEnter

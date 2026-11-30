@@ -54,12 +54,16 @@ function M:OnEnable()
     session.started = GetTime()
     Total()
 
-    M:Listen("STATE_CHANGED", function(hidden)
+    M:Listen("STATE_CHANGED", function(hidden, restored)
         if not HideChatDB.trackStats then hiddenSince = nil; return end
         local s = Total()
         if hidden then
-            s.hides = s.hides + 1
-            session.hides = session.hides + 1
+            -- The hide that only restores the state from the last session is
+            -- not counted (the time it stays hidden still is).
+            if not restored then
+                s.hides = s.hides + 1
+                session.hides = session.hides + 1
+            end
             hiddenSince = GetTime()
         else
             Flush()

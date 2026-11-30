@@ -256,6 +256,7 @@ function ns.InitDB()
     if type(db.profiles) ~= "table" then db.profiles = {} end
     if type(db.specProfiles) ~= "table" then db.specProfiles = {} end
     if type(db.zoneMemory) ~= "table" then db.zoneMemory = {} end
+    if type(db.profileRenames) ~= "table" then db.profileRenames = {} end
 
     -- A damaged saved-variables file must not break the login.
     for name, p in pairs(db.profiles) do
@@ -275,9 +276,14 @@ function ns.InitDB()
     -- fallback whenever another profile goes away.
     if not db.profiles.Default then db.profiles.Default = {} end
 
-    if type(cdb.activeProfile) ~= "string" or not db.profiles[cdb.activeProfile] then
-        cdb.activeProfile = "Default"
+    -- Profiles are shared by every character, the active one is stored per
+    -- character. A profile renamed while another character was offline is
+    -- found again through the rename list; a deleted one falls back to Default.
+    local wanted, hops = cdb.activeProfile, 0
+    while type(wanted) == "string" and not db.profiles[wanted] and db.profileRenames[wanted] and hops < 10 do
+        wanted, hops = db.profileRenames[wanted], hops + 1
     end
+    cdb.activeProfile = (type(wanted) == "string" and db.profiles[wanted]) and wanted or "Default"
     local active = db.profiles[cdb.activeProfile]
 
     -- 1.x -> 2.x: a profile written by an older version lacks the keys that
@@ -373,6 +379,14 @@ function ns.RenameProfile(oldName, newName)
     HideChatDB.profiles[newName] = HideChatDB.profiles[oldName]
     HideChatDB.profiles[oldName] = nil
     if HideChatCharDB.activeProfile == oldName then HideChatCharDB.activeProfile = newName end
+    -- Other characters still name the old one: leave a forwarding note.
+    local renames = HideChatDB.profileRenames or {}
+    HideChatDB.profileRenames = renames
+    for from, to in pairs(renames) do
+        if to == oldName then renames[from] = newName end
+    end
+    renames[newName] = nil
+    renames[oldName] = newName
     for spec, pName in pairs(HideChatDB.specProfiles) do
         if pName == oldName then HideChatDB.specProfiles[spec] = newName end
     end
@@ -388,6 +402,14 @@ function ns.DeleteProfile(name)
         ns.LoadProfile("Default")
     end
     HideChatDB.profiles[name] = nil
+    -- Forwarding notes that led here are void: those characters get Default.
+    local renames = HideChatDB.profileRenames
+    if renames then
+        renames[name] = nil
+        for from, to in pairs(renames) do
+            if to == name then renames[from] = nil end
+        end
+    end
     return true
 end
 

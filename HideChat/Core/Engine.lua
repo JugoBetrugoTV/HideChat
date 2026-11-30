@@ -143,7 +143,9 @@ local knownSignature
 local function ThirdPartySignature()
     local s = ""
     for _, name in ipairs(THIRD_PARTY_ROOTS) do s = s .. (_G[name] and "1" or "0") end
-    return s
+    -- Blizzard adds a ChatFrame whenever a temporary window is opened (whisper
+    -- tab, pet battle log, ...): the number of windows belongs to it as well.
+    return s .. "#" .. ns.NumChatWindows()
 end
 
 local function GetThirdPartyFrames()
@@ -572,6 +574,7 @@ ns.RestoreChatBubbles = RestoreChatBubbles
 function ns.HideChat(silent, instant)
     if ns.isHidden or hidePending then return end
     CancelFade()
+    local restored = ns._restoringLogin   -- the login restore, see Core.lua
 
     local tgt = HideChatDB.opacity or 0
 
@@ -594,7 +597,7 @@ function ns.HideChat(silent, instant)
         ns.SetQuiet("hidden", true)
         HideChatBubbles()
         if not silent and ns.Notify then ns.Notify("hidden", L["Chat hidden"]) end
-        ns.Fire("STATE_CHANGED", true)
+        ns.Fire("STATE_CHANGED", true, restored)
     end
 
     if not instant and HideChatDB.fade and HideChatDB.fadeDuration > 0 then
@@ -750,19 +753,33 @@ ns.RegisterCallback("Engine", "PROFILE_CHANGED", function() ns.ApplyMode(true) e
 -- part of the hide pass, so they would stay on screen: park the newcomers.
 function ns.RefreshHiddenElements()
     local sig = ThirdPartySignature()
-    if sig == knownSignature then return end
     if not ns.isHidden then knownSignature = sig; return end
     -- Not while a fade, a hover or a peek has the frames in a temporary state;
     -- the next call tries again.
     if hidePending or ns.mouseoverActive or ns._peekActive then return end
-    knownSignature = sig
-    if hiddenAlpha then AlphaHide() else ReparentHide() end
+    if sig ~= knownSignature then
+        knownSignature = sig
+        if hiddenAlpha then AlphaHide() else ReparentHide() end
+    end
+    -- A window opened or closed while the chat was parked changed its own
+    -- shown flag (the parked frame just is not visible). Take that over, or
+    -- showing the chat would bring back the state from before.
+    if not hiddenAlpha then
+        for el in pairs(savedParents) do savedShown[el] = el:IsShown() end
+    end
 end
 
 local function ScheduleRefresh() C_Timer.After(0.25, ns.RefreshHiddenElements) end
 ns.RegisterEvent("engine", "ADDON_LOADED", ScheduleRefresh)
 ns.RegisterEvent("engine", "PLAYER_ENTERING_WORLD", ScheduleRefresh)
 ns.RegisterEvent("engine", "PLAYER_LOGIN", function()
+    -- Windows opened or closed through Blizzard's own functions (a whisper
+    -- in its own tab, the "new window" menu entry, closing a tab).
+    for _, fname in ipairs({ "FCF_OpenNewWindow", "FCF_OpenTemporaryWindow", "FCF_Close" }) do
+        if type(_G[fname]) == "function" then
+            hooksecurefunc(fname, function() C_Timer.After(0, ns.RefreshHiddenElements) end)
+        end
+    end
     -- Chat addons may build their frames on a timer: look once a second for the
     -- first minute (a few global name lookups per second, then it stops).
     local n = 0
