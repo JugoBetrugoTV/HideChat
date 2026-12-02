@@ -12,7 +12,7 @@ do
     local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     local ok, v = false, nil
     if GetMeta then ok, v = pcall(GetMeta, addonName, "Version") end
-    ns.version = (ok and type(v) == "string" and v ~= "") and v or "2.6.2"
+    ns.version = (ok and type(v) == "string" and v ~= "") and v or "2.6.3"
 end
 ns.API_VERSION = 1
 

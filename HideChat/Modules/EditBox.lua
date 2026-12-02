@@ -149,10 +149,11 @@ function M:OnEnable()
         hooksecurefunc("ChatFrame_OpenChat", OpenChatHook)
     end
 
-    -- Hook edit boxes: focus + enter-pressed detection
-    for i = 1, ns.NumChatWindows() do
-        local eb = _G["ChatFrame" .. i .. "EditBox"]
-        if eb then
+    -- Hook an edit box: focus + enter-pressed detection (once per box)
+    local function HookEditBox(eb)
+        if not eb or eb._hc_hooked then return end
+        eb._hc_hooked = true
+        do
             eb:HookScript("OnEditFocusGained", function()
                 if not ns.WantsHidden() then return end
                 if HideChatDB.showOnEnter then
@@ -181,6 +182,21 @@ function M:OnEnable()
                 ns._typed       = false
                 ns._messageSent = false
             end)
+        end
+    end
+
+    local function HookAllEditBoxes()
+        for i = 1, ns.NumChatWindows() do
+            HookEditBox(_G["ChatFrame" .. i .. "EditBox"])
+        end
+    end
+    HookAllEditBoxes()
+
+    -- Windows created later (a whisper in its own tab, a new window) get their
+    -- own edit box; without this hook it would not react while the chat is hidden.
+    for _, fname in ipairs({ "FCF_OpenNewWindow", "FCF_OpenTemporaryWindow" }) do
+        if type(_G[fname]) == "function" then
+            hooksecurefunc(fname, function() C_Timer.After(0, HookAllEditBoxes) end)
         end
     end
 

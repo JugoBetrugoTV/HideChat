@@ -24,8 +24,8 @@ local EVENT_CAT = {
     CHAT_MSG_RAID_WARNING = "raid",
     CHAT_MSG_INSTANCE_CHAT = "instance", CHAT_MSG_INSTANCE_CHAT_LEADER = "instance",
     CHAT_MSG_SAY = "say",               CHAT_MSG_YELL = "say",
-    CHAT_MSG_EMOTE = "say",
-    CHAT_MSG_CHANNEL = "channel",
+    CHAT_MSG_EMOTE = "say",             CHAT_MSG_TEXT_EMOTE = "say",
+    CHAT_MSG_CHANNEL = "channel",       CHAT_MSG_COMMUNITIES_CHANNEL = "channel",
     CHAT_MSG_SYSTEM = "system",
 }
 

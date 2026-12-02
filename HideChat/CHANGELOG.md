@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.6.3
+
+### Fixed
+- **Community chat and emotes were invisible to HideChat.** Messages from
+  Communities channels and text emotes (/dance and the like) are now logged,
+  count for the inactivity timer and can alert like their category (Channels,
+  Say / Yell).
+- **Windows opened later** (a whisper in its own tab, a new window) now react
+  to Enter and to a click in their typing area while the chat is hidden, like
+  the first ten windows did.
+
 ## 2.6.2
 
 ### Added

@@ -27,7 +27,7 @@
 ## Title-ruRU: HideChat
 ## Title-zhCN: HideChat
 ## X-Wago-ID: Q6aqbj6W
-## Version: 2.6.2
+## Version: 2.6.3
 ## IconTexture: Interface\Icons\INV_Misc_Note_01
 ## AddonCompartmentFunc: HideChat_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: HideChat_OnAddonCompartmentEnter
